@@ -152,32 +152,6 @@ docker-compose down
   - `0 */1 * * *`: 每小时检查一次
   - `0 9,18 * * *`: 每天9点和18点检查
 
-## 🐳 Docker 部署详解
-
-### 环境变量
-
-| 变量名 | 描述 | 默认值 |
-|--------|------|--------|
-| `CONFIG_PATH` | 配置文件路径 | `/app/config.json` |
-| `TZ` | 时区设置 | `Asia/Shanghai` |
-
-### 简单的 docker-compose.yml
-
-```yaml
-version: '3.8'
-
-services:
-  housing-monitor:
-    build: .
-    container_name: shenzhen-housing-monitor
-    restart: unless-stopped
-    environment:
-      - TZ=Asia/Shanghai
-      - CONFIG_PATH=/app/config.json
-    volumes:
-      - ./config.json:/app/config.json:ro
-```
-
 ## 📁 项目架构
 
 采用模块化接口设计，易于扩展：
