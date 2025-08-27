@@ -2,8 +2,8 @@ version: '3.8'
 
 services:
   housing-monitor:
-    build: .
-    container_name: shenzhen-housing-monitor
+    image: ghcr.io/aeazer/shenzhen-housing:latest
+    container_name: shenzhen-housing
     restart: unless-stopped
     environment:
       - TZ=Asia/Shanghai

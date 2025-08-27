@@ -2,6 +2,8 @@
 
 一个自动监控深圳住建局公告信息更新的服务，支持定时轮询和多种通知渠道（企业微信、钉钉、飞书）。
 
+⭐ **如果这个项目对您有帮助，请给个 Star 支持一下！** ⭐
+
 ## ⚠️ 免责声明
 
 **本项目仅供学习和研究使用，请遵守相关法律法规和网站服务条款。**
@@ -42,104 +44,44 @@
 
 ## 🚀 快速开始
 
-### 方式一：Docker 部署（推荐）
-
-#### 1. 下载项目文件
+### 1. 下载必要文件
 
 ```bash
-# 克隆项目
-git clone https://github.com/AeaZer/shenzhen-housing.git
-cd shenzhen-housing
-
-# 或者直接下载必要文件
+# 下载 docker-compose.yml
 curl -O https://raw.githubusercontent.com/AeaZer/shenzhen-housing/main/docker-compose.yml
-curl -O https://raw.githubusercontent.com/AeaZer/shenzhen-housing/main/config.json
+
+# 下载配置文件模板
+curl -O https://raw.githubusercontent.com/AeaZer/shenzhen-housing/main/config.json.example
 ```
 
-#### 2. 配置服务
-
-编辑 `config.json` 文件，配置你的通知渠道：
-
-```json
-{
-  "data_sources": {
-    "fu_tian": {
-      "name": "福田政府在线",
-      "base_url": "http://www.szft.gov.cn/bmxx/qjsj/tzgg/index.html",
-      "website": "https://www.szft.gov.cn/bmxx/qjsj/index.html",
-      "timeout": 30,
-      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      "enabled": true,
-      "schedule": "*/3 8-23 * * *"
-    }
-    // ... 其他数据源配置
-  },
-  "enabled_sources": ["fu_tian", "bao_an", "light", "nan_shan", "long_hua", "luo_hu", "long_gang", "da_peng", "ping_shan", "yan_tian"],
-  "notifications": [
-    {
-      "type": "wechat",
-      "name": "工作群",
-      "enabled": true,
-      "webhook_url": "YOUR_WECHAT_WEBHOOK_URL",
-      "secret": "",
-      "timeout": 30
-    }
-  ]
-}
-```
-
-#### 3. 启动服务
+### 2. 准备配置文件
 
 ```bash
-# 使用 Docker Compose 启动
-docker-compose up -d
+# 重命名配置文件模板
+cp config.json.example config.json
 
+# 编辑配置文件，修改通知渠道的 webhook_url
+vim config.json
+```
+
+### 3. 启动服务
+
+```bash
+# 使用 Docker Compose
+docker-compose up -d
+```
+
+### 4. 查看运行状态
+
+```bash
 # 查看日志
-docker-compose logs -f housing-monitor
+docker-compose logs -f
 
 # 停止服务
 docker-compose down
 ```
 
-### 方式二：源码编译运行
-
-#### 环境要求
-
-- Go 1.23+
-- Git
-
-#### 1. 下载并编译
-
-```bash
-# 克隆项目
-git clone https://github.com/AeaZer/shenzhen-housing.git
-cd shenzhen-housing
-
-# 下载依赖
-go mod tidy
-
-# 编译程序
-go build -o housing-monitor .
-
-# 或者直接运行
-go run main.go
-```
-
-#### 2. 配置并运行
-
-```bash
-# 复制配置文件模板
-cp config.json config.json.local
-
-# 编辑配置文件
-vim config.json.local
-
-# 运行服务
-./housing-monitor -config config.json.local
-
-# 或者使用调试模式
-./housing-monitor -config config.json.local -debug
-```
+就这么简单！🎉
 
 ## ⚙️ 配置说明
 
@@ -236,37 +178,6 @@ services:
       - ./config.json:/app/config.json:ro
 ```
 
-## 📊 使用示例
-
-### 命令行参数
-
-```bash
-# 显示帮助
-./housing-monitor -h
-
-# 使用自定义配置文件
-./housing-monitor -config /path/to/config.json
-
-# 仅执行一次检查（用于测试）
-./housing-monitor -once
-
-# 启用调试模式
-./housing-monitor -debug
-
-# 显示版本信息
-./housing-monitor -version
-```
-
-### 测试配置
-
-```bash
-# 测试配置文件是否正确
-./housing-monitor -config config.json -debug -once
-
-# 使用 Docker 测试
-docker run --rm -v $(pwd)/config.json:/app/config.json housing-monitor -debug -once
-```
-
 ## 📁 项目架构
 
 采用模块化接口设计，易于扩展：
@@ -295,8 +206,6 @@ shenzhen-housing/
 │   └── storage/             # 数据存储
 │       ├── storage.go
 │       └── memory.go
-├── data/                    # 数据文件目录
-├── logs/                    # 日志目录
 ├── config.json            # 配置文件
 ├── docker-compose.yml      # Docker Compose 配置
 ├── Dockerfile             # Docker 镜像构建
@@ -329,34 +238,6 @@ shenzhen-housing/
 ⏰ 检查时间: 2024-01-01 12:00:00
 ```
 
-## 📝 日志说明
-
-服务运行时会输出详细的日志信息：
-
-| 级别 | 描述 | 示例 |
-|------|------|------|
-| `INFO` | 正常运行信息 | 服务启动、数据检查完成 |
-| `WARN` | 警告信息 | 配置未设置、部分通知失败 |
-| `ERROR` | 错误信息 | API请求失败、通知发送失败 |
-| `DEBUG` | 调试信息 | 详细的执行流程（需启用调试模式） |
-
-## 💾 存储系统
-
-### 内存存储
-
-项目使用内存存储方式，程序重启后数据会丢失：
-
-**功能特性：**
-- 🔄 自动去重，避免重复通知
-- ⚡ 高性能内存操作
-- 📅 只推送当天发布的公告
-- 🔄 程序重启后重新开始
-
-**注意事项：**
-- 程序重启后会重新推送当天的公告
-- 不支持持久化存储
-- 适合短期运行和测试环境
-
 ## 🔧 故障排除
 
 ### 1. 通知发送失败
@@ -382,52 +263,6 @@ shenzhen-housing/
 - ✅ 检查配置文件路径
 - ✅ 使用 `-debug` 参数查看详细信息
 - ✅ 验证数据源配置
-
-### 4. Docker 部署问题
-
-**容器启动失败**
-```bash
-# 查看容器日志
-docker-compose logs housing-monitor
-
-# 进入容器调试
-docker-compose exec housing-monitor sh
-
-# 重新构建镜像
-docker-compose build --no-cache
-```
-
-## 🧪 测试
-
-### 运行单元测试
-
-```bash
-# 运行所有测试
-go test ./...
-
-# 运行指定包的测试
-go test ./internal/announcer
-
-# 运行测试并显示详细输出
-go test -v ./internal/announcer
-
-# 只运行单元测试，跳过集成测试
-go test -short ./internal/announcer
-
-# 运行性能基准测试
-go test -bench=. ./internal/announcer
-```
-
-### 测试覆盖率
-
-```bash
-# 生成测试覆盖率报告
-go test -cover ./...
-
-# 生成详细的覆盖率报告
-go test -coverprofile=coverage.out ./...
-go tool cover -html=coverage.out -o coverage.html
-```
 
 ## 🔧 开发说明
 
@@ -534,6 +369,6 @@ case "custom":
 - ✅ 智能去重和内存存储
 - ✅ 完善的错误处理和日志记录
 
-## �� 许可证
+## 许可证
 
 MIT License 
