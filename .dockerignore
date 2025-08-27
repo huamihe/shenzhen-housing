@@ -1,0 +1,61 @@
+# Git相关
+.git
+.gitignore
+.gitattributes
+
+# 编译文件
+*.exe
+*.dll
+*.so
+*.dylib
+housing-monitor
+housing-monitor.exe
+
+# 日志和数据文件
+*.log
+data/
+logs/
+*.db
+*.sqlite
+
+# 开发环境
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 文档
+README.md
+*.md
+docs/
+
+# 测试文件
+*_test.go
+test/
+tests/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# Node.js (如果有前端)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker文件
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+Jenkinsfile 

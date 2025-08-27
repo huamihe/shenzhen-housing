@@ -1,0 +1,105 @@
+{
+  "data_sources": {
+    "fu_tian": {
+      "name": "福田政府在线",
+      "base_url": "http://www.szft.gov.cn/bmxx/qjsj/tzgg/index.html",
+      "website": "https://www.szft.gov.cn/bmxx/qjsj/index.html",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "bao_an": {
+      "name": "宝安区住建局",
+      "base_url": "http://www.baoan.gov.cn/bajshej/gkmlpt/api/all/0",
+      "website": "http://www.baoan.gov.cn/bajshej/",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "light": {
+      "name": "光明住建局",
+      "base_url": "http://www.szgm.gov.cn/gmzfhjsjcsgx/gkmlpt/api/all/0",
+      "website": "https://www.szgm.gov.cn/gmzfhjsjcsgx/gkmlpt/index",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "nan_shan": {
+      "name": "南山住建局",
+      "base_url": "http://www.szns.gov.cn/nsqzjj/gkmlpt/api/all/0",
+      "website": "https://www.szns.gov.cn/nsqzjj/gkmlpt/index",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "long_hua": {
+      "name": "深圳市龙华政府",
+      "base_url": "http://www.szlhq.gov.cn/bmxxgk/zfhjsj/dtxx_124333/tzgg_124335/index.html",
+      "website": "https://www.szlhq.gov.cn/",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "luo_hu": {
+      "name": "深圳市罗湖政府",
+      "base_url": "http://www.szlh.gov.cn/lhqzfhjsj/gkmlpt/api/all/0",
+      "website": "https://www.szlh.gov.cn/lhqzfhjsj/gkmlpt/index",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "long_gang": {
+      "name": "龙岗区住房和建设局",
+      "base_url": "http://www.lg.gov.cn/bmzz/zjj/zfbz/rcaj/",
+      "website": "https://www.lg.gov.cn/bmzz/zjj/index.html",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "da_peng": {
+      "name": "深圳市大鹏新区住房和建设局 ",
+      "base_url": "http://www.dpxq.gov.cn/dpzfjsj/gkmlpt/api/all/0",
+      "website": "https://www.dpxq.gov.cn/dpzfjsj/gkmlpt/index",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "ping_shan": {
+      "name": "坪山区人民边府",
+      "base_url": "http://www.szpsq.gov.cn/ztfw/zfbzfw/index.html",
+      "website": "https://www.szpsq.gov.cn/ztfw/zfbzfw/index.html",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    },
+    "yan_tian": {
+      "name": "深圳市盐田区住房和建设局",
+      "base_url": "http://www.yantian.gov.cn/ytjsj/gkmlpt/api/all/0",
+      "website": "https://www.yantian.gov.cn/ytjsj/gkmlpt/index",
+      "timeout": 30,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "enabled": true,
+      "schedule": "*/3 8-23 * * *"
+    }
+  },
+  "enabled_sources": ["fu_tian","bao_an", "light", "nan_shan", "long_hua", "luo_hu", "long_gang", "da_peng", "ping_shan", "yan_tian"],
+  "notifications": [
+    {
+      "type": "wechat",
+      "name": "工作群",
+      "enabled": true,
+      "webhook_url": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=TOEKN",
+      "secret": "",
+      "timeout": 30
+    }
+  ]
+} 
