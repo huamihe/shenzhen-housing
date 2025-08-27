@@ -174,21 +174,6 @@ func (s *Scheduler) checkSingleDataSource(sourceID string) {
 			"source_name": sourceConfig.Name,
 			"error":       err,
 		}).Error("获取数据失败")
-
-		// 发送错误通知
-		title := fmt.Sprintf("%s 数据获取失败", sourceConfig.Name)
-		content := fmt.Sprintf("无法获取 %s 的最新数据，请检查网络连接或API状态。\n错误信息: %s", sourceConfig.Name, err.Error())
-
-		results := s.notificationManager.SendErrorNotification(title, content)
-		for _, result := range results {
-			if !result.Success {
-				s.logger.WithFields(logrus.Fields{
-					"notifier": result.NotifierName,
-					"error":    result.Error,
-				}).Error("发送错误通知失败")
-			}
-		}
-
 		return
 	}
 

@@ -48,10 +48,10 @@
 
 ```bash
 # 下载 docker-compose.yml
-curl -O https://raw.githubusercontent.com/AeaZer/shenzhen-housing/main/docker-compose.yml
+curl -O https://raw.githubusercontent.com/AeaZer/shenzhen-housing/master/docker-compose.yml
 
 # 下载配置文件模板
-curl -O https://raw.githubusercontent.com/AeaZer/shenzhen-housing/main/config.json.example
+curl -O https://raw.githubusercontent.com/AeaZer/shenzhen-housing/master/config.json.example
 ```
 
 ### 2. 准备配置文件
