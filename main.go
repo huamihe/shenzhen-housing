@@ -91,6 +91,9 @@ func buildStartupMessage(cfg *config.Config) string {
 
 // registerDataSources 注册数据源
 func registerDataSources(manager *announcer.Manager, cfg *config.Config, logger *logrus.Logger) error {
+	if c, exists := cfg.DataSources["shen_zhen"]; exists && c.Enabled {
+		manager.RegisterDataSource("shen_zhen", announcer.NewShenZhenDataSource(&c, logger))
+	}
 	if c, exists := cfg.DataSources["fu_tian"]; exists && c.Enabled {
 		manager.RegisterDataSource("fu_tian", announcer.NewFuTianDataSource(&c, logger))
 	}

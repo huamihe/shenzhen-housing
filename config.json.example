@@ -100,7 +100,7 @@
       "schedule": "*/3 8-23 * * *"
     }
   },
-  "enabled_sources": ["fu_tian","bao_an", "light", "nan_shan", "long_hua", "luo_hu", "long_gang", "da_peng", "ping_shan", "yan_tian"],
+  "enabled_sources": ["shen_zhen", ""fu_tian","bao_an", "light", "nan_shan", "long_hua", "luo_hu", "long_gang", "da_peng", "ping_shan", "yan_tian"],
   "notifications": [
     {
       "type": "wechat",
