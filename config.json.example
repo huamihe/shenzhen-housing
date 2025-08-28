@@ -1,5 +1,14 @@
 {
   "data_sources": {
+     "shen_zhen": {
+        "name": "深圳市住房和建设局",
+        "base_url": "http://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/index.html",
+        "website": "https://zjj.sz.gov.cn/",
+        "timeout": 30,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "enabled": true,
+        "schedule": "*/3 8-23 * * *"
+    },
     "fu_tian": {
       "name": "福田政府在线",
       "base_url": "http://www.szft.gov.cn/bmxx/qjsj/tzgg/index.html",
@@ -73,7 +82,7 @@
       "schedule": "*/3 8-23 * * *"
     },
     "ping_shan": {
-      "name": "坪山区人民边府",
+      "name": "坪山区人民政府",
       "base_url": "http://www.szpsq.gov.cn/ztfw/zfbzfw/index.html",
       "website": "https://www.szpsq.gov.cn/ztfw/zfbzfw/index.html",
       "timeout": 30,
