@@ -1,8 +1,8 @@
 {
   "data_sources": {
-     "shen_zhen": {
+    "shen_zhen": {
         "name": "深圳市住房和建设局",
-        "base_url": "http://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/index.html",
+        "base_url": "https://zjj.sz.gov.cn/xxgk/tzgg/index.html",
         "website": "https://zjj.sz.gov.cn/",
         "timeout": 30,
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",

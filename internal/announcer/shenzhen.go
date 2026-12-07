@@ -11,7 +11,7 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
-// ShenZhenDataSource 龙岗住建局数据源
+// ShenZhenDataSource 深圳市住房和建设局数据源
 type ShenZhenDataSource struct {
 	config     *config.DataSourceConfig
 	httpClient *http.Client
@@ -26,6 +26,20 @@ func NewShenZhenDataSource(cfg *config.DataSourceConfig, logger *logrus.Logger) 
 		httpClient: &http.Client{Timeout: time.Second * 30},
 		logger:     logger,
 	}
+}
+
+// shenZhenDateLayouts 列表页日期为两位年份（如 26-12-03），同时兼容四位年份
+var shenZhenDateLayouts = []string{"06-01-02", time.DateOnly}
+
+// parseShenZhenDate 解析列表页日期，解析失败返回零值
+func parseShenZhenDate(text string) time.Time {
+	text = strings.TrimSpace(text)
+	for _, layout := range shenZhenDateLayouts {
+		if t, err := time.Parse(layout, text); err == nil {
+			return t
+		}
+	}
+	return time.Time{}
 }
 
 // GetSourceInfo 获取数据源信息
@@ -61,10 +75,15 @@ func (b *ShenZhenDataSource) FetchAnnouncements() ([]AnnouncementItem, error) {
 			parts := strings.Split(href, "/")
 			id = parts[len(parts)-1]
 		}
-		date, _ := time.Parse(time.DateOnly, s.Find("span").Text())
+		date := parseShenZhenDate(s.Find("span").Text())
+		// 链接文本可能被截断为 "..."，优先使用 title 属性中的完整标题
+		title, exists := a.Attr("title")
+		if !exists || strings.TrimSpace(title) == "" {
+			title = strings.TrimSpace(a.Text())
+		}
 		items = append(items, AnnouncementItem{
 			ID:          id,
-			Title:       a.Text(),
+			Title:       title,
 			URL:         href,
 			PublishTime: date,
 			SourceName:  b.config.Name,
