@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   housing-monitor:
-    image: ghcr.io/aeazer/shenzhen-housing:latest
+    image: ghcr.io/huamihe/shenzhen-housing:latest
     container_name: shenzhen-housing
     restart: unless-stopped
     environment:
